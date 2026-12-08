@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:civictrack_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+civictrack:
+  jwt:
+    secret: TestJwtSecretKeyMustBeAtLeast32BytesLongForHS256Algorithm2026!
+    expiration-ms: 3600000
+  storage:
+    upload-dir: ./target/test-uploads

@@ -1,0 +1,7 @@
+package com.civictrack.common;
+
+public class ResourceNotFoundException extends RuntimeException {
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+}
