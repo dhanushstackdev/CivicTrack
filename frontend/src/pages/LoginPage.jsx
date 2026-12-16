@@ -17,6 +17,7 @@ export default function LoginPage() {
     ROLE_TABS.some((t) => t.key === initialRole) ? initialRole : 'CITIZEN'
   );
   const [form, setForm] = useState({ email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -73,16 +74,33 @@ export default function LoginPage() {
               </div>
               <div className="mb-3">
                 <label className="form-label fw-medium">Password</label>
-                <input
-                  type="password"
-                  className="form-control"
-                  value={form.password}
-                  onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  required
-                />
+                <div className="input-group">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    className="form-control"
+                    value={form.password}
+                    onChange={(e) => setForm({ ...form, password: e.target.value })}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label="Toggle password visibility"
+                  >
+                    <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`} />
+                  </button>
+                </div>
               </div>
               <button type="submit" className="btn btn-ct-primary w-100" disabled={loading}>
-                {loading ? 'Signing in...' : `Sign In (${selectedPortal})`}
+                {loading ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm me-2" role="status" />
+                    Signing in...
+                  </>
+                ) : (
+                  `Sign In (${selectedPortal})`
+                )}
               </button>
             </form>
 

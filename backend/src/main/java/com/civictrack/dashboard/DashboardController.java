@@ -48,7 +48,13 @@ public class DashboardController {
     ) {}
 
     public record OfficerDashboardDto(
+            String fullName,
+            String employeeCode,
+            String departmentName,
+            String designation,
+            String districtName,
             long totalAssigned,
+            long pendingCount,
             long inProgressCount,
             long resolvedCount
     ) {}
@@ -91,9 +97,23 @@ public class DashboardController {
                 .orElseThrow(() -> new ResourceNotFoundException("Officer profile not found"));
         List<Complaint> assigned = assignmentRepository.findByOfficerIdAndActiveTrueOrderByAssignedAtDesc(officer.getId())
                 .stream().map(Assignment::getComplaint).toList();
+        long pending = assigned.stream().filter(c ->
+                c.getStatus() == ComplaintStatus.ASSIGNED
+                        || c.getStatus() == ComplaintStatus.UNDER_REVIEW
+                        || c.getStatus() == ComplaintStatus.REOPENED).count();
         long inProgress = assigned.stream().filter(c -> c.getStatus() == ComplaintStatus.IN_PROGRESS).count();
         long resolved = assigned.stream().filter(c -> c.getStatus() == ComplaintStatus.RESOLVED || c.getStatus() == ComplaintStatus.CLOSED).count();
-        return new OfficerDashboardDto(assigned.size(), inProgress, resolved);
+        return new OfficerDashboardDto(
+                officer.getUser().getFullName(),
+                officer.getEmployeeCode(),
+                officer.getDepartment().getName(),
+                officer.getDesignation(),
+                officer.getDistrict().getName(),
+                assigned.size(),
+                pending,
+                inProgress,
+                resolved
+        );
     }
 
     @GetMapping("/api/admin/dashboard")

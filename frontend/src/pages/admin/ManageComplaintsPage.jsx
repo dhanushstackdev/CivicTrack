@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import { PriorityBadge, StatusBadge } from '../../components/common/StatusBadge';
 import { adminService } from '../../services/adminService';
+import { complaintService } from '../../services/complaintService';
+import MediaGallery from '../../components/complaints/MediaGallery';
 import { ADMIN_NAV } from './AdminDashboard';
 
 export default function ManageComplaintsPage() {
   const [complaints, setComplaints] = useState([]);
   const [officers, setOfficers] = useState([]);
   const [assignTarget, setAssignTarget] = useState(null);
+  const [viewDetail, setViewDetail] = useState(null);
   const [officerId, setOfficerId] = useState('');
   const [notes, setNotes] = useState('');
   const [msg, setMsg] = useState('');
@@ -57,6 +60,9 @@ export default function ManageComplaintsPage() {
                   <td><PriorityBadge priority={c.priority} /></td>
                   <td><StatusBadge status={c.status} /></td>
                   <td>
+                    <button type="button" className="btn btn-sm btn-outline-secondary me-1" onClick={() => complaintService.getById(c.id).then(setViewDetail)}>
+                      Photos
+                    </button>
                     <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => setAssignTarget(c)}>
                       Assign
                     </button>
@@ -67,6 +73,20 @@ export default function ManageComplaintsPage() {
           </table>
         </div>
       </div>
+
+      {viewDetail && (
+        <div className="ct-card p-4 mb-4">
+          <div className="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <span className="small text-muted">{viewDetail.complaintNumber}</span>
+              <h6 className="fw-bold text-ct-navy mb-1">{viewDetail.title}</h6>
+              <p className="small mb-2">{viewDetail.description}</p>
+            </div>
+            <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => setViewDetail(null)}>Close</button>
+          </div>
+          <MediaGallery media={viewDetail.media} />
+        </div>
+      )}
 
       {assignTarget && (
         <div className="ct-card p-4" style={{ maxWidth: 540 }}>

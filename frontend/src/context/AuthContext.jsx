@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { authService } from '../services/authService';
 
 const AuthContext = createContext(null);
@@ -35,6 +35,12 @@ export function AuthProvider({ children }) {
     setToken(null);
     setUser(null);
   };
+
+  useEffect(() => {
+    const onUnauthorized = () => logout();
+    window.addEventListener('ct-unauthorized', onUnauthorized);
+    return () => window.removeEventListener('ct-unauthorized', onUnauthorized);
+  }, []);
 
   return (
     <AuthContext.Provider value={{ token, user, isAuthenticated: Boolean(token && user), login, register, logout }}>

@@ -26,7 +26,7 @@ class MasterDataControllerTest {
     void seededSouthTnDistrictsTownsWardsAndCategoriesAreReturned() throws Exception {
         mockMvc.perform(get("/api/locations/districts"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(10));
+                .andExpect(jsonPath("$.length()").value(13));
 
         mockMvc.perform(get("/api/locations/towns").param("districtId", "1"))
                 .andExpect(status().isOk())

@@ -18,6 +18,7 @@ apiClient.interceptors.response.use(
     if (error.response?.status === 401) {
       localStorage.removeItem('ct_token');
       localStorage.removeItem('ct_user');
+      window.dispatchEvent(new Event('ct-unauthorized'));
     }
     return Promise.reject(error);
   }

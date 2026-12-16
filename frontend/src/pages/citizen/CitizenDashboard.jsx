@@ -8,6 +8,8 @@ export const CITIZEN_NAV = [
   { to: '/citizen/submit', label: 'Submit Complaint', icon: 'bi-plus-circle' },
   { to: '/citizen/my', label: 'My Complaints', icon: 'bi-list-check' },
   { to: '/citizen/community', label: 'Community Issues', icon: 'bi-people' },
+  { to: '/citizen/rewards', label: 'My Rewards', icon: 'bi-award' },
+  { to: '/citizen/heatmap', label: 'Public Infrastructure Map', icon: 'bi-map' },
   { to: '/citizen/assistant', label: 'AI Assistant', icon: 'bi-chat-dots' },
 ];
 
@@ -20,6 +22,25 @@ export default function CitizenDashboard() {
 
   return (
     <DashboardLayout title="Citizen Dashboard" navItems={CITIZEN_NAV}>
+      <div className="ct-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <span className="badge bg-ct-royal mb-2">Citizen Portal</span>
+          <h5 className="fw-bold text-ct-navy mb-1">Welcome to CivicTrack</h5>
+          <p className="text-muted small mb-0">Report infrastructure issues, track progress, earn rewards, and view your area heatmap.</p>
+        </div>
+        <div className="d-flex flex-wrap gap-2">
+          <Link to="/citizen/submit" className="btn btn-ct-teal btn-sm">
+            <i className="bi bi-plus-lg me-1" />Report Issue
+          </Link>
+          <Link to="/citizen/rewards" className="btn btn-outline-primary btn-sm">
+            <i className="bi bi-award me-1" />My Rewards
+          </Link>
+          <Link to="/citizen/heatmap" className="btn btn-outline-secondary btn-sm">
+            <i className="bi bi-map me-1" />Public Map
+          </Link>
+        </div>
+      </div>
+
       <div className="row g-3 mb-4">
         {[
           { label: 'Total Submitted', val: stats?.totalSubmitted ?? 0, icon: 'bi-file-earmark-text', color: 'text-ct-navy' },

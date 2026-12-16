@@ -1,9 +1,9 @@
 package com.civictrack.complaint;
 
 import com.civictrack.assignment.AssignmentRepository;
-import com.civictrack.common.BadRequestException;
 import com.civictrack.common.ResourceNotFoundException;
 import com.civictrack.complaint.ComplaintDtos.ComplaintSummaryDto;
+import com.civictrack.rewards.RewardService;
 import com.civictrack.security.UserPrincipal;
 import com.civictrack.user.Role;
 import com.civictrack.user.User;
@@ -33,17 +33,20 @@ public class WorkflowController {
     private final UserRepository userRepository;
     private final ComplaintStateMachine stateMachine;
     private final ComplaintService complaintService;
+    private final RewardService rewardService;
 
     public WorkflowController(ComplaintRepository complaintRepository,
                               AssignmentRepository assignmentRepository,
                               UserRepository userRepository,
                               ComplaintStateMachine stateMachine,
-                              ComplaintService complaintService) {
+                              ComplaintService complaintService,
+                              RewardService rewardService) {
         this.complaintRepository = complaintRepository;
         this.assignmentRepository = assignmentRepository;
         this.userRepository = userRepository;
         this.stateMachine = stateMachine;
         this.complaintService = complaintService;
+        this.rewardService = rewardService;
     }
 
     public record UpdateStatusRequest(
@@ -87,6 +90,14 @@ public class WorkflowController {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
         Complaint saved = complaintRepository.save(complaint);
         complaintService.recordHistory(saved, actor, from, req.status(), req.remarks().trim());
+        if (req.status() == ComplaintStatus.RESOLVED) {
+            rewardService.awardPoints(
+                    saved.getCitizen().getId(),
+                    saved.getId(),
+                    "OFFICER_VERIFIED",
+                    "Complaint verified and resolved by officer"
+            );
+        }
         return ComplaintSummaryDto.from(saved);
     }
 
@@ -109,6 +120,12 @@ public class WorkflowController {
         User citizen = userRepository.findById(principal.getId()).orElseThrow();
         Complaint saved = complaintRepository.save(complaint);
         complaintService.recordHistory(saved, citizen, from, ComplaintStatus.CLOSED, "Resolution confirmed by citizen");
+        rewardService.awardPoints(
+                citizen.getId(),
+                saved.getId(),
+                "CITIZEN_CONFIRMED_REPAIR",
+                "Citizen confirmed successful repair"
+        );
         return ComplaintSummaryDto.from(saved);
     }
 

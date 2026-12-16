@@ -466,7 +466,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'','$2a$10$dsFwaIZjr5qc8eE0s/yMZ.ks7fXdXtyf9lHRvoHrn0lezenjdkctW','CITIZEN','en',1,'2026-12-05 18:20:30.889958','2026-12-05 18:20:30.889958');
+INSERT INTO `users` VALUES (1,'DHANUSH KUMAR','firstyearkare@gmail.com','9494940873','$2a$10$dsFwaIZjr5qc8eE0s/yMZ.ks7fXdXtyf9lHRvoHrn0lezenjdkctW','CITIZEN','en',1,'2026-12-05 18:20:30.889958','2026-12-05 18:20:30.889958');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 

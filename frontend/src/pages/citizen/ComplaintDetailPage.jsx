@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import { PriorityBadge, StatusBadge } from '../../components/common/StatusBadge';
+import MediaGallery from '../../components/complaints/MediaGallery';
 import { complaintService } from '../../services/complaintService';
 import { CITIZEN_NAV } from './CitizenDashboard';
 
@@ -73,19 +74,10 @@ export default function ComplaintDetailPage() {
           <div className="col-md-4"><strong>Landmark:</strong> {detail.addressLandmark || 'N/A'}</div>
         </div>
 
-        {detail.media?.length > 0 && (
-          <div className="mt-4">
-            <h6 className="fw-bold text-ct-navy">Photographs</h6>
-            <div className="d-flex flex-wrap gap-3">
-              {detail.media.map((m) => (
-                <div key={m.id} className="border rounded p-2 bg-light" style={{ width: 180 }}>
-                  <img src={m.url} alt={m.fileName} className="img-fluid rounded mb-1" style={{ height: 110, width: '100%', objectFit: 'cover' }} />
-                  <div className="small text-muted text-truncate">{m.mediaStage}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <div className="mt-4">
+          <h6 className="fw-bold text-ct-navy">Photographs</h6>
+          <MediaGallery media={detail.media} />
+        </div>
       </div>
 
       {(detail.status === 'RESOLVED' || detail.status === 'CLOSED') && (

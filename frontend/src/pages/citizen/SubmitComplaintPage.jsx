@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import DashboardLayout from '../../components/layout/DashboardLayout';
 import LocationCascadeSelect from '../../components/complaints/LocationCascadeSelect';
+import LocationMapPicker from '../../components/complaints/LocationMapPicker';
 import { locationService } from '../../services/locationService';
 import { complaintService } from '../../services/complaintService';
 import { CITIZEN_NAV } from './CitizenDashboard';
@@ -136,41 +137,15 @@ export default function SubmitComplaintPage() {
             />
           </div>
 
-          <div className="row g-3 mb-3">
-            <div className="col-md-6">
-              <label className="form-label fw-medium">Landmark / Street Address</label>
-              <input
-                type="text"
-                className="form-control"
-                value={form.addressLandmark}
-                onChange={(e) => setForm({ ...form, addressLandmark: e.target.value })}
-              />
-            </div>
-            <div className="col-md-3">
-              <label className="form-label fw-medium">Latitude</label>
-              <input
-                type="number"
-                step="any"
-                className="form-control"
-                value={form.latitude}
-                onChange={(e) => setForm({ ...form, latitude: e.target.value })}
-              />
-            </div>
-            <div className="col-md-3">
-              <label className="form-label fw-medium">Longitude</label>
-              <div className="input-group">
-                <input
-                  type="number"
-                  step="any"
-                  className="form-control"
-                  value={form.longitude}
-                  onChange={(e) => setForm({ ...form, longitude: e.target.value })}
-                />
-                <button type="button" className="btn btn-outline-secondary" onClick={detectGps} title="Use current GPS">
-                  <i className="bi bi-geo-alt" />
-                </button>
-              </div>
-            </div>
+          <div className="mb-3">
+            <LocationMapPicker
+              address={form.addressLandmark}
+              latitude={form.latitude}
+              longitude={form.longitude}
+              onChange={({ addressLandmark, latitude, longitude }) =>
+                setForm((prev) => ({ ...prev, addressLandmark, latitude, longitude }))
+              }
+            />
           </div>
 
           <div className="mb-4">
